@@ -1,4 +1,8 @@
-let tasks = ['pack spikes for track meet', 'make my bed', 'walk the dog'];
+let tasks = [
+    { description: 'pack spikes for track meet', status: 'todo' },
+    { description: 'make my bed', status: 'todo' },
+    { description: 'walk the dog', status: 'todo' }
+];
             
 function drawCard(index, description){
     return `<div id="task-${index}" class="card">
@@ -16,7 +20,7 @@ function drawCard(index, description){
 function drawCards(){
     let output = '';
     
-    tasks.forEach((task, index) => output += drawCard(index, task));
+    tasks.forEach((task, index) => output += drawCard(index, task.description));
     
     return output;
 }
